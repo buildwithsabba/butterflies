@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Butterfly Sanctuary · An Enchanted 3D Garden</title>
+<title>The Butterfly Sanctuary · Botanical 3D Experience</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦋</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Fira+Code:wght@300;400;500&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Fira+Code:wght@300;400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
 
 <!-- Three.js + OrbitControls -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -15,54 +15,58 @@
 
 <style>
 /* ==========================================================================
-   THEMES & DESIGN SYSTEM
+   TIMELESS BOTANICAL AESTHETICS & THEMES
    ========================================================================== */
 :root {
-    --bg-gradient: radial-gradient(circle at 50% 35%, #10192e 0%, #060912 60%, #020306 100%);
+    --ink: #07090e;
+    --cream: #fdfaf6;
     --accent: #60a5fa;
-    --accent-glow: rgba(96, 165, 250, 0.45);
+    --accent-glow: rgba(96, 165, 250, 0.4);
     --gold: #fbbf24;
-    --card-bg: rgba(10, 15, 30, 0.72);
-    --border-glow: rgba(96, 165, 250, 0.28);
-    --text-primary: #f8fafc;
-    --text-muted: #94a3b8;
+    --veil: 7, 9, 14;
+    --card-bg: rgba(10, 15, 26, 0.76);
+    --border-line: rgba(255, 255, 255, 0.12);
+    --serif: 'Cormorant Garamond', Iowan Old Style, Georgia, serif;
+    --mono: 'Fira Code', monospace;
+    --sans: 'Montserrat', sans-serif;
+    --halo: radial-gradient(circle at 50% 45%, rgba(96, 165, 250, 0.18), rgba(168, 85, 247, 0.08) 45%, transparent 75%);
 }
 
-[data-theme="golden"] {
-    --bg-gradient: radial-gradient(circle at 50% 35%, #2a1608 0%, #150903 60%, #070301 100%);
-    --accent: #f59e0b;
-    --accent-glow: rgba(245, 158, 11, 0.45);
-    --gold: #fde047;
-    --card-bg: rgba(30, 14, 5, 0.75);
-    --border-glow: rgba(245, 158, 11, 0.32);
-    --text-primary: #fffbeb;
-    --text-muted: #d97706;
-}
-
-[data-theme="sakura"] {
-    --bg-gradient: radial-gradient(circle at 50% 35%, #260e1d 0%, #13060e 60%, #060105 100%);
+[data-style="sakura"] {
+    --ink: #0d060a;
+    --cream: #fff5f8;
     --accent: #f472b6;
-    --accent-glow: rgba(244, 114, 182, 0.45);
+    --accent-glow: rgba(244, 114, 182, 0.4);
     --gold: #fbcfe8;
-    --card-bg: rgba(32, 10, 24, 0.75);
-    --border-glow: rgba(244, 114, 182, 0.32);
-    --text-primary: #fdf2f8;
-    --text-muted: #f472b6;
+    --card-bg: rgba(22, 9, 17, 0.78);
+    --border-line: rgba(244, 114, 182, 0.22);
+    --halo: radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.2), rgba(251, 146, 60, 0.08) 45%, transparent 75%);
 }
 
-[data-theme="emerald"] {
-    --bg-gradient: radial-gradient(circle at 50% 35%, #082417 0%, #03120b 60%, #010604 100%);
+[data-style="golden"] {
+    --ink: #0a0602;
+    --cream: #fffbf0;
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.4);
+    --gold: #fde047;
+    --card-bg: rgba(24, 14, 5, 0.78);
+    --border-line: rgba(245, 158, 11, 0.22);
+    --halo: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.22), rgba(220, 38, 38, 0.08) 45%, transparent 75%);
+}
+
+[data-style="emerald"] {
+    --ink: #030a06;
+    --cream: #f0fdf4;
     --accent: #34d399;
-    --accent-glow: rgba(52, 211, 153, 0.45);
+    --accent-glow: rgba(52, 211, 153, 0.4);
     --gold: #a7f3d0;
-    --card-bg: rgba(5, 26, 16, 0.75);
-    --border-glow: rgba(52, 211, 153, 0.32);
-    --text-primary: #ecfdf5;
-    --text-muted: #6ee7b7;
+    --card-bg: rgba(4, 20, 12, 0.78);
+    --border-line: rgba(52, 211, 153, 0.22);
+    --halo: radial-gradient(circle at 50% 45%, rgba(52, 211, 153, 0.2), rgba(6, 182, 212, 0.08) 45%, transparent 75%);
 }
 
 /* ==========================================================================
-   RESET & LAYOUT
+   RESET & STAGE
    ========================================================================== */
 * {
     margin: 0;
@@ -75,12 +79,12 @@ html, body {
     height: 100%;
     height: 100dvh;
     overflow: hidden;
-    background: var(--bg-gradient);
-    color: var(--text-primary);
-    font-family: 'Montserrat', sans-serif;
+    background-color: var(--ink);
+    color: var(--cream);
+    font-family: var(--sans);
     user-select: none;
     -webkit-font-smoothing: antialiased;
-    transition: background 1s ease;
+    transition: background-color 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #canvas3d {
@@ -96,14 +100,33 @@ html, body {
     cursor: grabbing;
 }
 
-/* ==========================================================================
-   TOP HEADER & STATUS HUD
-   ========================================================================== */
-.topHud {
+/* Atmosphere Light Halo & Soft Vignette */
+.lightHalo {
     position: fixed;
-    top: 18px;
-    left: 20px;
-    right: 20px;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: var(--halo);
+    opacity: 0.85;
+    transition: background 1.2s ease;
+}
+
+.vignetteOverlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.85) 100%);
+}
+
+/* ==========================================================================
+   POETIC HEADER & CONTROLS
+   ========================================================================== */
+.topBar {
+    position: fixed;
+    top: 24px;
+    left: 28px;
+    right: 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -111,130 +134,126 @@ html, body {
     pointer-events: none;
 }
 
-.brandLogo {
+.brandSign {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    padding: 8px 18px;
-    border-radius: 100px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    flex-direction: column;
     pointer-events: auto;
-}
-
-.brandLogo span.icon {
-    font-size: 19px;
-    animation: gentleFlutter 2.4s infinite ease-in-out;
-}
-
-@keyframes gentleFlutter {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-4px) rotate(6deg); }
 }
 
 .brandTitle {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--text-primary);
+    font-family: var(--serif);
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    text-shadow: 0 0 20px rgba(255,255,255,0.25);
 }
 
-.hudRight {
+.brandSubtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--accent);
+    opacity: 0.9;
+    letter-spacing: 0.04em;
+    margin-top: -2px;
+}
+
+.navControls {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     pointer-events: auto;
 }
 
-.hudBtn {
+/* Style Selector Pills */
+.styleSelector {
+    display: flex;
+    gap: 6px;
     background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    color: var(--text-primary);
-    padding: 8px 15px;
+    padding: 5px 8px;
     border-radius: 100px;
-    font-size: 12px;
-    font-weight: 500;
+    border: 1px solid var(--border-line);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.stylePill {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 13.5px;
+    padding: 5px 14px;
+    border-radius: 100px;
     cursor: pointer;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    opacity: 0.75;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex;
-    align-items: center;
-    gap: 6px;
 }
 
-.hudBtn:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 20px var(--accent-glow);
-    transform: translateY(-1px);
+.stylePill:hover {
+    opacity: 1;
+    color: var(--accent);
 }
 
-.themePicker {
-    display: flex;
-    gap: 6px;
+.stylePill.active {
+    opacity: 1;
+    background: rgba(255,255,255,0.1);
+    border-color: var(--border-line);
+    color: #ffffff;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.audioBtn {
     background: var(--card-bg);
-    padding: 6px 9px;
+    border: 1px solid var(--border-line);
+    color: var(--cream);
+    padding: 8px 16px;
     border-radius: 100px;
-    border: 1px solid var(--border-glow);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-}
-
-.themeDot {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
     cursor: pointer;
-    border: 2px solid transparent;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: all 0.25s ease;
 }
 
-.themeDot:hover { transform: scale(1.22); }
-.themeDot.active {
-    border-color: #ffffff;
-    box-shadow: 0 0 10px currentColor;
-    transform: scale(1.1);
+.audioBtn:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 16px var(--accent-glow);
 }
-
-.dot-twilight { background: #60a5fa; color: #60a5fa; }
-.dot-golden { background: #f59e0b; color: #f59e0b; }
-.dot-sakura { background: #f472b6; color: #f472b6; }
-.dot-emerald { background: #34d399; color: #34d399; }
 
 /* ==========================================================================
-   BOTTOM CONTROLS BAR
+   BOTTOM FLOATING ACTIONS & HINT
    ========================================================================== */
-.bottomHud {
+.bottomDock {
     position: fixed;
-    bottom: 24px;
+    bottom: 28px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     z-index: 20;
     pointer-events: auto;
     width: max-content;
     max-width: 92vw;
 }
 
-.primaryPillBtn {
-    background: linear-gradient(135deg, var(--card-bg), rgba(255,255,255,0.06));
-    border: 1px solid var(--accent);
-    color: var(--text-primary);
-    padding: 12px 24px;
+.botanicalBtn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-line);
+    color: var(--cream);
+    padding: 13px 26px;
     border-radius: 100px;
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-family: var(--serif);
+    font-size: 16px;
+    letter-spacing: 0.05em;
     cursor: pointer;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 0 25px var(--accent-glow);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     align-items: center;
@@ -242,224 +261,222 @@ html, body {
     white-space: nowrap;
 }
 
-.primaryPillBtn:hover {
-    background: var(--accent);
-    color: #060912;
-    box-shadow: 0 0 40px var(--accent);
+.botanicalBtn:hover {
+    border-color: var(--accent);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 35px var(--accent-glow);
     transform: translateY(-2px);
 }
 
-.primaryPillBtn:active { transform: translateY(1px); }
+.botanicalBtn:active { transform: translateY(1px); }
+
+.guideCaption {
+    position: fixed;
+    bottom: 86px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--cream);
+    opacity: 0.7;
+    z-index: 15;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+}
 
 /* ==========================================================================
    DEDICATION & GIFT MODAL
    ========================================================================== */
-.modalOverlay {
+.modalBackdrop {
     position: fixed;
     inset: 0;
-    background: rgba(3, 6, 14, 0.72);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(3, 5, 10, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: none;
     justify-content: center;
     align-items: center;
-    z-index: 60;
+    z-index: 80;
     padding: 20px;
-    animation: fadeIn 0.4s ease forwards;
 }
 
-.modalOverlay.active {
+.modalBackdrop.active {
     display: flex;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-.dedicationCard {
-    width: min(500px, 94vw);
+.dedicationLetter {
+    width: min(520px, 94vw);
     background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    border-radius: 24px;
-    padding: 34px 28px;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 0 45px var(--accent-glow), 0 20px 40px rgba(0,0,0,0.6);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    border: 1px solid var(--border-line);
+    border-radius: 28px;
+    padding: 40px 34px;
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    box-shadow: 0 0 50px var(--accent-glow), 0 30px 60px rgba(0,0,0,0.8);
     text-align: center;
     position: relative;
-    animation: scaleUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: letterUnfold 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes scaleUp {
+@keyframes letterUnfold {
     0% { transform: scale(0.92) translateY(20px); opacity: 0; }
     100% { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-.closeModalBtn {
+.closeLetterBtn {
     position: absolute;
-    top: 16px;
-    right: 18px;
+    top: 20px;
+    right: 24px;
     background: transparent;
     border: none;
-    color: var(--text-muted);
-    font-size: 20px;
+    color: var(--cream);
+    opacity: 0.5;
+    font-size: 22px;
     cursor: pointer;
-    transition: color 0.2s;
 }
 
-.closeModalBtn:hover { color: #ffffff; }
+.closeLetterBtn:hover { opacity: 1; }
 
-.modalTag {
-    font-family: 'Fira Code', monospace;
-    font-size: 11px;
-    letter-spacing: 0.2em;
+.letterTag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
     color: var(--accent);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     text-transform: uppercase;
 }
 
-.modalTitle {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(26px, 5vw, 34px);
-    font-weight: 600;
-    color: var(--text-primary);
+.letterTitle {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--cream);
     margin-bottom: 8px;
 }
 
-.modalSubtitle {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 20px;
+.letterSub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
     line-height: 1.5;
 }
 
-.customInputGroup {
+.inputFieldGroup {
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     text-align: left;
 }
 
-.customLabel {
+.inputLabel {
     display: block;
+    font-family: var(--sans);
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    font-weight: 500;
+    letter-spacing: 0.12em;
     color: var(--accent);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
-.customInput, .customTextarea {
+.modalInput, .modalTextarea {
     width: 100%;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--border-glow);
-    border-radius: 12px;
-    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-line);
+    border-radius: 14px;
+    padding: 13px 16px;
     color: #ffffff;
-    font-family: inherit;
-    font-size: 14px;
+    font-family: var(--serif);
+    font-size: 16px;
     outline: none;
     transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-.customInput:focus, .customTextarea:focus {
+.modalInput:focus, .modalTextarea:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 16px var(--accent-glow);
+    box-shadow: 0 0 18px var(--accent-glow);
 }
 
-.customTextarea {
+.modalTextarea {
     resize: none;
-    height: 78px;
+    height: 85px;
 }
 
-.modalActionRow {
+.letterActionRow {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
-.modalBtn {
+.modalActionBtn {
     flex: 1;
-    padding: 13px 18px;
+    padding: 14px 20px;
     border-radius: 100px;
-    font-size: 13px;
-    font-weight: 600;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.04em;
     cursor: pointer;
     transition: all 0.25s ease;
     border: none;
 }
 
-.btnPrimary {
+.btnFill {
     background: var(--accent);
-    color: #060912;
-    box-shadow: 0 0 20px var(--accent-glow);
+    color: #050811;
+    font-weight: 600;
+    box-shadow: 0 0 25px var(--accent-glow);
 }
 
-.btnPrimary:hover {
+.btnFill:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 30px var(--accent);
+    box-shadow: 0 0 35px var(--accent);
 }
 
-.btnSecondary {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid var(--border-glow);
-    color: #ffffff;
+.btnOutline {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-line);
+    color: var(--cream);
 }
 
-.btnSecondary:hover {
-    background: rgba(255,255,255,0.15);
+.btnOutline:hover {
+    background: rgba(255,255,255,0.12);
 }
 
-/* ==========================================================================
-   TOAST NOTIFICATION
-   ========================================================================== */
-.toastNotification {
+/* Toast */
+.toastPill {
     position: fixed;
-    top: 76px;
+    top: 86px;
     left: 50%;
     transform: translateX(-50%) translateY(-20px);
     background: var(--card-bg);
     border: 1px solid var(--accent);
-    box-shadow: 0 0 25px var(--accent-glow);
-    padding: 10px 22px;
+    box-shadow: 0 0 30px var(--accent-glow);
+    padding: 11px 26px;
     border-radius: 100px;
-    font-size: 12.5px;
+    font-family: var(--serif);
+    font-size: 14.5px;
     color: #ffffff;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 100;
 }
 
-.toastNotification.show {
+.toastPill.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
 
-.guideHint {
-    position: fixed;
-    bottom: 84px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    color: var(--text-muted);
-    opacity: 0.8;
-    z-index: 15;
-    pointer-events: none;
-    text-align: center;
-    white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-    .topHud { top: 12px; left: 12px; right: 12px; }
-    .brandTitle { display: none; }
-    .bottomHud { bottom: 18px; }
-    .guideHint { bottom: 74px; font-size: 10.5px; }
+@media (max-width: 700px) {
+    .topBar { top: 16px; left: 16px; right: 16px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .navControls { width: 100%; justify-content: space-between; }
+    .bottomDock { bottom: 20px; gap: 8px; }
+    .botanicalBtn { padding: 11px 18px; font-size: 14px; }
+    .guideCaption { display: none; }
 }
 </style>
 </head>
@@ -468,75 +485,81 @@ html, body {
 
 <!-- WebGL 3D Canvas -->
 <canvas id="canvas3d"></canvas>
+<div class="lightHalo"></div>
+<div class="vignetteOverlay"></div>
 
-<!-- Top HUD -->
-<header class="topHud">
-    <div class="brandLogo">
-        <span class="icon">🦋</span>
-        <span class="brandTitle">Butterfly Sanctuary</span>
+<!-- Top Poetic Header -->
+<header class="topBar">
+    <div class="brandSign">
+        <h1 class="brandTitle">A Sanctuary of Wings</h1>
+        <span class="brandSubtitle">Butterflies that never flee · Flowers that never wilt</span>
     </div>
 
-    <div class="hudRight">
-        <button class="hudBtn" id="soundBtn" title="Toggle Nature Ambient Sound">
-            <span id="soundIcon">🔊</span> Sound
-        </button>
-        <div class="themePicker" title="Switch Garden Atmosphere">
-            <div class="themeDot dot-twilight active" data-theme="twilight" title="Twilight Magic"></div>
-            <div class="themeDot dot-golden" data-theme="golden" title="Golden Sunset"></div>
-            <div class="themeDot dot-sakura" data-theme="sakura" title="Sakura Blossom"></div>
-            <div class="themeDot dot-emerald" data-theme="emerald" title="Emerald Rainforest"></div>
+    <div class="navControls">
+        <div class="styleSelector">
+            <button class="stylePill active" data-style="twilight">Twilight</button>
+            <button class="stylePill" data-style="sakura">Sakura</button>
+            <button class="stylePill" data-style="golden">Golden</button>
+            <button class="stylePill" data-style="emerald">Emerald</button>
         </div>
+
+        <button class="audioBtn" id="audioBtn">
+            <span id="audioIcon">🔊</span> Sound
+        </button>
     </div>
 </header>
 
-<div class="guideHint">
-    ✨ Drag to rotate 3D view · Click flowers or air to summon butterflies
+<div class="guideCaption">
+    ✨ Touch to summon butterflies · Hold still to let a butterfly rest on your hand
 </div>
 
-<!-- Bottom Controls -->
-<footer class="bottomHud">
-    <button class="primaryPillBtn" id="summonBtn">
-        ✨ Release Butterfly
+<!-- Bottom Dock -->
+<footer class="bottomDock">
+    <button class="botanicalBtn" id="releaseBtn">
+        🦋 Release Butterfly
     </button>
-    <button class="primaryPillBtn" id="dedicateBtn">
-        💌 Send as Gift
+    <button class="botanicalBtn" id="breezeBtn">
+        🍃 Gentle Breeze
+    </button>
+    <button class="botanicalBtn" id="giftBtn">
+        💌 Dedicate Garden
     </button>
 </footer>
 
 <!-- Dedication Gift Modal -->
-<div class="modalOverlay" id="modalOverlay">
-    <div class="dedicationCard">
-        <button class="closeModalBtn" id="closeModalBtn">&times;</button>
-        <div class="modalTag">ETERNAL 3D SANCTUARY</div>
-        <h2 class="modalTitle">Dedicate This Garden</h2>
-        <p class="modalSubtitle">Create a personalized magical sanctuary to send to someone special.</p>
+<div class="modalBackdrop" id="modalBackdrop">
+    <div class="dedicationLetter">
+        <button class="closeLetterBtn" id="closeLetterBtn">&times;</button>
+        <div class="letterTag">ETERNAL BOTANICAL SANCTUARY</div>
+        <h2 class="letterTitle">Dedicate This Garden</h2>
+        <p class="letterSub">Send an everlasting sanctuary of living butterflies and blooming flowers to someone you love.</p>
 
-        <div class="customInputGroup">
-            <label class="customLabel" for="giftRecipient">RECIPIENT NAME:</label>
-            <input type="text" id="giftRecipient" class="customInput" placeholder="e.g. Elena, My Love, Best Friend..." maxlength="35">
+        <div class="inputFieldGroup">
+            <label class="inputLabel" for="giftTo">TO SOMEONE SPECIAL:</label>
+            <input type="text" id="giftTo" class="modalInput" placeholder="e.g. Giulia, Elena, My Soulmate..." maxlength="40">
         </div>
 
-        <div class="customInputGroup">
-            <label class="customLabel" for="giftMessage">DEDICATION MESSAGE (OPTIONAL):</label>
-            <textarea id="giftMessage" class="customTextarea" placeholder="A sanctuary of butterflies and flowers that will never wilt..." maxlength="140"></textarea>
+        <div class="inputFieldGroup">
+            <label class="inputLabel" for="giftMsg">YOUR DEDICATION MESSAGE:</label>
+            <textarea id="giftMsg" class="modalTextarea" placeholder="In an infinite universe, here is a quiet garden where butterflies always dance for you..." maxlength="180"></textarea>
         </div>
 
-        <div class="modalActionRow">
-            <button class="modalBtn btnPrimary" id="copyShareLinkBtn">🔗 Copy Shareable Link</button>
-            <button class="modalBtn btnSecondary" id="applyPreviewBtn">Apply & Preview</button>
+        <div class="letterActionRow">
+            <button class="modalActionBtn btnFill" id="copyLinkBtn">🔗 Copy Personalized Link</button>
+            <button class="modalActionBtn btnOutline" id="previewBtn">Apply & Close</button>
         </div>
     </div>
 </div>
 
-<div class="toastNotification" id="toast">✓ Personalized link copied to clipboard!</div>
+<div class="toastPill" id="toastPill">✓ Personalized garden link copied to clipboard!</div>
 
 <!-- ==========================================================================
-   3D BOTANICAL & BUTTERFLY SIMULATION ENGINE
+   THREE.JS BOTANICAL 3D ENGINE & FLOCKING BUTTERFLY BIOLOGY
    ========================================================================== -->
 <script>
-/* --- WEB AUDIO AMBIENT SYNTHESIS --- */
+/* --- GENERATIVE WEB AUDIO SOUNDSCAPE --- */
 let audioCtx = null;
-let soundEnabled = true;
+let soundOn = true;
 let ambientGain = null;
 
 function initAudio() {
@@ -547,58 +570,65 @@ function initAudio() {
     if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
     }
-    if (soundEnabled && !ambientGain) {
-        startAmbientSound();
+    if (soundOn && !ambientGain) {
+        startBotanicalAmbience();
     }
 }
 
-function startAmbientSound() {
-    if (!audioCtx || !soundEnabled) return;
+function startBotanicalAmbience() {
+    if (!audioCtx || !soundOn) return;
     try {
         ambientGain = audioCtx.createGain();
         ambientGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        ambientGain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 3);
+        ambientGain.gain.exponentialRampToValueAtTime(0.028, audioCtx.currentTime + 3);
 
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+        filter.frequency.setValueAtTime(280, audioCtx.currentTime);
 
         const osc = audioCtx.createOscillator();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(146.83, audioCtx.currentTime); // D3
+        osc.frequency.setValueAtTime(110.00, audioCtx.currentTime); // A2
+
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(164.81, audioCtx.currentTime); // E3
 
         osc.connect(filter);
+        osc2.connect(filter);
         filter.connect(ambientGain);
         ambientGain.connect(audioCtx.destination);
+
         osc.start();
+        osc2.start();
     } catch(e) {}
 }
 
-function playFlutterChime(freq = 523.25) {
-    if (!audioCtx || !soundEnabled) return;
+function playZenChime(freq = 440) {
+    if (!audioCtx || !soundOn) return;
     try {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq + (Math.random() * 80 - 40), audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 1.25);
-        setTimeout(() => { osc.disconnect(); gain.disconnect(); }, 1400);
+        osc.stop(audioCtx.currentTime + 2.3);
+        setTimeout(() => { osc.disconnect(); gain.disconnect(); }, 2500);
     } catch(e) {}
 }
 
-/* --- THREE.JS SCENE SETUP --- */
+/* --- THREE.JS HIGH PERFORMANCE BOTANICAL SETUP --- */
 const canvas = document.getElementById('canvas3d');
 const scene = new THREE.Scene();
 
-const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 5.5, 14);
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 4.8, 12.5);
 
-const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
@@ -607,59 +637,58 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
-controls.maxPolarAngle = Math.PI / 2 - 0.05; // Stay above ground
-controls.minDistance = 4;
-controls.maxDistance = 24;
-controls.target.set(0, 2.5, 0);
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.minDistance = 3.5;
+controls.maxDistance = 22;
+controls.target.set(0, 1.8, 0);
 
-/* --- LIGHTING --- */
+/* --- CINEMATIC LIGHTING --- */
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
 scene.add(ambientLight);
 
-const mainSun = new THREE.DirectionalLight(0xfff5ea, 1.6);
-mainSun.position.set(8, 16, 10);
-mainSun.castShadow = true;
-mainSun.shadow.mapSize.width = 1024;
-mainSun.shadow.mapSize.height = 1024;
-scene.add(mainSun);
+const sunLight = new THREE.DirectionalLight(0xfff7ed, 1.5);
+sunLight.position.set(6, 14, 8);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.width = 1024;
+sunLight.shadow.mapSize.height = 1024;
+scene.add(sunLight);
 
-const accentGlow = new THREE.PointLight(0x60a5fa, 2.2, 25);
-accentGlow.position.set(0, 3.5, 0);
-scene.add(accentGlow);
+const pointLight = new THREE.PointLight(0x60a5fa, 2.8, 22);
+pointLight.position.set(0, 3.2, 0);
+scene.add(pointLight);
 
-/* --- PROCEDURAL LOTUS & FLOWER GARDEN --- */
-const flowerGroup = new THREE.Group();
-scene.add(flowerGroup);
-
-// Water Reflection Base Mirror
-const waterGeo = new THREE.CircleGeometry(7.5, 64);
-const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x050a14,
-    roughness: 0.1,
-    metalness: 0.85,
+/* --- WATER REFLECTION MIRROR --- */
+const mirrorGeo = new THREE.CircleGeometry(8.5, 64);
+const mirrorMat = new THREE.MeshStandardMaterial({
+    color: 0x050914,
+    roughness: 0.12,
+    metalness: 0.9,
     transparent: true,
-    opacity: 0.88
+    opacity: 0.9
 });
-const waterMirror = new THREE.Mesh(waterGeo, waterMat);
+const waterMirror = new THREE.Mesh(mirrorGeo, mirrorMat);
 waterMirror.rotation.x = -Math.PI / 2;
 waterMirror.position.y = -0.05;
 scene.add(waterMirror);
 
-// Procedural Lotus Flower Generator
-function createPetalMesh(length = 2.4, width = 1.1, color = 0x60a5fa, emissive = 0x1d4ed8) {
+/* --- PROCEDURAL LOTUS & ORCHID FLOWERS --- */
+const flowerGroup = new THREE.Group();
+scene.add(flowerGroup);
+
+function createOrganicPetal(length = 2.2, width = 1.0, color = 0x60a5fa, emissive = 0x1e40af) {
     const shape = new THREE.Shape();
     shape.moveTo(0, 0);
-    shape.quadraticCurveTo(width * 0.85, length * 0.45, 0, length);
-    shape.quadraticCurveTo(-width * 0.85, length * 0.45, 0, 0);
+    shape.quadraticCurveTo(width * 0.9, length * 0.45, 0, length);
+    shape.quadraticCurveTo(-width * 0.9, length * 0.45, 0, 0);
 
-    const extrudeSettings = { depth: 0.04, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.03, bevelThickness: 0.02 };
+    const extrudeSettings = { depth: 0.03, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.025, bevelThickness: 0.02 };
     const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
 
     const material = new THREE.MeshStandardMaterial({
         color: color,
         emissive: emissive,
-        emissiveIntensity: 0.35,
-        roughness: 0.3,
+        emissiveIntensity: 0.4,
+        roughness: 0.25,
         metalness: 0.15,
         side: THREE.DoubleSide
     });
@@ -669,42 +698,42 @@ function createPetalMesh(length = 2.4, width = 1.1, color = 0x60a5fa, emissive =
 
 const flowers = [];
 
-function buildLotus(x = 0, y = 0.5, z = 0, scale = 1, themeColor = 0x60a5fa, emissiveColor = 0x1d4ed8) {
+function buildFlower(x = 0, y = 0.4, z = 0, scale = 1, themeColor = 0x60a5fa, emissiveColor = 0x1e40af) {
     const group = new THREE.Group();
     group.position.set(x, y, z);
     group.scale.set(scale, scale, scale);
 
-    // Stem
+    // Curved Stem
     const stemCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, -y, 0),
-        new THREE.Vector3(0.15, y * 0.5, 0.05),
-        new THREE.Vector3(0, y + 0.4, 0)
+        new THREE.Vector3(0.12, y * 0.5, 0.04),
+        new THREE.Vector3(0, y + 0.35, 0)
     ]);
-    const stemGeo = new THREE.TubeGeometry(stemCurve, 20, 0.08, 8, false);
-    const stemMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 });
+    const stemGeo = new THREE.TubeGeometry(stemCurve, 20, 0.07, 8, false);
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.4 });
     const stem = new THREE.Mesh(stemGeo, stemMat);
     group.add(stem);
 
-    // Receptacle / Golden Center
-    const centerGeo = new THREE.CylinderGeometry(0.5, 0.3, 0.4, 16);
-    const centerMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.6, roughness: 0.3 });
-    const center = new THREE.Mesh(centerGeo, centerMat);
-    center.position.y = y + 0.5;
-    group.add(center);
+    // Golden Core Receptacle
+    const coreGeo = new THREE.CylinderGeometry(0.45, 0.25, 0.35, 16);
+    const coreMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.6, roughness: 0.3 });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    core.position.y = y + 0.42;
+    group.add(core);
 
-    // Layered Petals
+    // Layered Curved Petals
     const layers = [
-        { count: 6, length: 1.6, width: 0.7, angle: Math.PI / 4, yOff: 0.45 },
-        { count: 8, length: 2.2, width: 0.9, angle: Math.PI / 3, yOff: 0.4 },
-        { count: 10, length: 2.8, width: 1.1, angle: Math.PI / 2.3, yOff: 0.35 }
+        { count: 6, length: 1.5, width: 0.65, angle: Math.PI / 4, yOff: 0.4 },
+        { count: 8, length: 2.1, width: 0.85, angle: Math.PI / 3, yOff: 0.35 },
+        { count: 10, length: 2.7, width: 1.05, angle: Math.PI / 2.3, yOff: 0.3 }
     ];
 
     const petalMeshes = [];
 
     layers.forEach((layer, lIdx) => {
         for (let i = 0; i < layer.count; i++) {
-            const rot = (i / layer.count) * Math.PI * 2 + (lIdx * 0.3);
-            const petal = createPetalMesh(layer.length, layer.width, themeColor, emissiveColor);
+            const rot = (i / layer.count) * Math.PI * 2 + (lIdx * 0.32);
+            const petal = createOrganicPetal(layer.length, layer.width, themeColor, emissiveColor);
             petal.position.set(0, y + layer.yOff, 0);
             petal.rotation.y = rot;
             petal.rotation.x = layer.angle;
@@ -714,18 +743,19 @@ function buildLotus(x = 0, y = 0.5, z = 0, scale = 1, themeColor = 0x60a5fa, emi
     });
 
     flowerGroup.add(group);
-    flowers.push({ group, petalMeshes, baseY: y });
+    flowers.push({ group, petalMeshes, baseY: y, x, z });
     return group;
 }
 
-// Build Main Center Flower + Surrounding Lotus Buds
-buildLotus(0, 1.2, 0, 1.2, 0x60a5fa, 0x1e40af);
-buildLotus(-3.2, 0.4, -1.8, 0.8, 0x93c5fd, 0x1d4ed8);
-buildLotus(3.4, 0.6, -1.2, 0.9, 0x60a5fa, 0x1e3a8a);
-buildLotus(1.5, 0.3, 3.2, 0.75, 0xbfdbfe, 0x2563eb);
+// Build Grand Botanical Cluster
+buildFlower(0, 1.1, 0, 1.25, 0x60a5fa, 0x1e40af);
+buildFlower(-2.8, 0.5, -1.6, 0.85, 0x93c5fd, 0x1d4ed8);
+buildFlower(3.0, 0.6, -1.2, 0.95, 0x60a5fa, 0x1e3a8a);
+buildFlower(1.4, 0.3, 2.8, 0.75, 0xbfdbfe, 0x2563eb);
+buildFlower(-1.8, 0.4, 2.4, 0.8, 0x93c5fd, 0x1e40af);
 
-/* --- FLOATING ENCHANTED PARTICLES --- */
-const particleCount = 750;
+/* --- MAGICAL SPORES & FLOATING SEEDS --- */
+const particleCount = 650;
 const particleGeo = new THREE.BufferGeometry();
 const particlePos = new Float32Array(particleCount * 3);
 const particleVel = [];
@@ -735,60 +765,61 @@ for (let i = 0; i < particleCount; i++) {
     particlePos[i * 3 + 1] = Math.random() * 8;
     particlePos[i * 3 + 2] = (Math.random() - 0.5) * 16;
     particleVel.push({
-        y: 0.005 + Math.random() * 0.01,
+        y: 0.004 + Math.random() * 0.008,
         angle: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.012
+        speed: 0.006 + Math.random() * 0.01
     });
 }
 particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
 
 const particleMat = new THREE.PointsMaterial({
     color: 0x93c5fd,
-    size: 0.09,
+    size: 0.08,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.8,
     blending: THREE.AdditiveBlending
 });
 const particleSystem = new THREE.Points(particleGeo, particleMat);
 scene.add(particleSystem);
 
-/* --- PROCEDURAL 3D BUTTERFLIES WITH DUAL WING FLAPPING --- */
+/* --- PROCEDURAL BUTTERFLIES (Flocking, Dual Wing Aerodynamics & Resting on Petals) --- */
 const butterflies = [];
 
-function createButterfly(colorHex = 0x60a5fa, scale = 0.75) {
-    const butterflyRoot = new THREE.Group();
+function createMorphoButterfly(colorHex = 0x60a5fa, scale = 0.75) {
+    const root = new THREE.Group();
 
-    // Body
-    const bodyGeo = new THREE.CylinderGeometry(0.04, 0.02, 0.6, 8);
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+    // Slender Body
+    const bodyGeo = new THREE.CylinderGeometry(0.035, 0.015, 0.55, 8);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.5 });
     const body = new THREE.Mesh(bodyGeo, bodyMat);
     body.rotation.x = Math.PI / 2;
-    butterflyRoot.add(body);
+    root.add(body);
 
-    // Antennae
-    const antMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
-    const leftAntPoints = [new THREE.Vector3(0, 0.03, 0.28), new THREE.Vector3(-0.15, 0.18, 0.45)];
-    const rightAntPoints = [new THREE.Vector3(0, 0.03, 0.28), new THREE.Vector3(0.15, 0.18, 0.45)];
-    const leftAnt = new THREE.Line(new THREE.BufferGeometry().setFromPoints(leftAntPoints), antMat);
-    const rightAnt = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rightAntPoints), antMat);
-    butterflyRoot.add(leftAnt);
-    butterflyRoot.add(rightAnt);
+    // Antennae with delicate tips
+    const antMat = new THREE.LineBasicMaterial({ color: 0xcbd5e1 });
+    const lAnt = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.03, 0.25), new THREE.Vector3(-0.14, 0.16, 0.42)
+    ]), antMat);
+    const rAnt = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.03, 0.25), new THREE.Vector3(0.14, 0.16, 0.42)
+    ]), antMat);
+    root.add(lAnt);
+    root.add(rAnt);
 
-    // Wing Shape (Iridescent Morpho Geometry)
+    // Translucent Iridescent Wing Shape
     const wingShape = new THREE.Shape();
     wingShape.moveTo(0, 0);
-    wingShape.quadraticCurveTo(0.7, 0.6, 1.2, 0.2);
-    wingShape.quadraticCurveTo(1.4, -0.4, 0.6, -0.8);
-    wingShape.quadraticCurveTo(0.2, -0.6, 0, 0);
+    wingShape.quadraticCurveTo(0.65, 0.55, 1.15, 0.18);
+    wingShape.quadraticCurveTo(1.35, -0.38, 0.55, -0.75);
+    wingShape.quadraticCurveTo(0.18, -0.55, 0, 0);
 
     const wingGeo = new THREE.ShapeGeometry(wingShape);
-
     const wingMat = new THREE.MeshStandardMaterial({
         color: colorHex,
         emissive: colorHex,
         emissiveIntensity: 0.45,
-        roughness: 0.25,
-        metalness: 0.4,
+        roughness: 0.2,
+        metalness: 0.35,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.92
@@ -796,196 +827,205 @@ function createButterfly(colorHex = 0x60a5fa, scale = 0.75) {
 
     // Left Wing Pivot
     const leftPivot = new THREE.Group();
-    const leftWing = new THREE.Mesh(wingGeo, wingMat);
-    leftWing.position.x = 0;
-    leftPivot.add(leftWing);
+    const lWing = new THREE.Mesh(wingGeo, wingMat);
+    leftPivot.add(lWing);
     leftPivot.position.set(-0.02, 0.02, 0);
-    butterflyRoot.add(leftPivot);
+    root.add(leftPivot);
 
     // Right Wing Pivot
     const rightPivot = new THREE.Group();
-    const rightWing = new THREE.Mesh(wingGeo, wingMat);
-    rightWing.scale.x = -1;
-    rightPivot.add(rightWing);
+    const rWing = new THREE.Mesh(wingGeo, wingMat);
+    rWing.scale.x = -1;
+    rightPivot.add(rWing);
     rightPivot.position.set(0.02, 0.02, 0);
-    butterflyRoot.add(rightPivot);
+    root.add(rightPivot);
 
-    butterflyRoot.scale.set(scale, scale, scale);
-    scene.add(butterflyRoot);
+    root.scale.set(scale, scale, scale);
+    scene.add(root);
 
-    // Physics / Flight characteristics
     const bData = {
-        mesh: butterflyRoot,
+        mesh: root,
         leftPivot,
         rightPivot,
-        pos: new THREE.Vector3((Math.random() - 0.5) * 8, 2.5 + Math.random() * 3.5, (Math.random() - 0.5) * 8),
-        target: new THREE.Vector3(0, 3, 0),
-        flapSpeed: 14 + Math.random() * 6,
+        pos: new THREE.Vector3((Math.random() - 0.5) * 8, 2.2 + Math.random() * 3.5, (Math.random() - 0.5) * 8),
+        target: new THREE.Vector3(0, 2.6, 0),
+        flapSpeed: 13 + Math.random() * 5,
         flapPhase: Math.random() * Math.PI,
-        flightSpeed: 0.035 + Math.random() * 0.025,
-        wanderAngle: Math.random() * Math.PI * 2
+        flightSpeed: 0.03 + Math.random() * 0.02,
+        isResting: false,
+        restTimer: 0
     };
 
     butterflies.push(bData);
     return bData;
 }
 
-// Spawn initial enchanted flock
-for (let i = 0; i < 7; i++) {
-    createButterfly(0x60a5fa, 0.65 + Math.random() * 0.25);
+// Initial Flock
+for (let i = 0; i < 8; i++) {
+    createMorphoButterfly(0x60a5fa, 0.65 + Math.random() * 0.25);
 }
 
-/* --- THEME PALETTES & AMBIENCE SWITCHER --- */
-const themes = {
+/* --- BOTANICAL STYLES / PALETTES --- */
+const styles = {
     twilight: {
-        bg: 'radial-gradient(circle at 50% 35%, #10192e 0%, #060912 60%, #020306 100%)',
         accent: 0x60a5fa,
-        emissive: 0x1d4ed8,
-        lightColor: 0x60a5fa,
-        fogColor: 0x060912
-    },
-    golden: {
-        bg: 'radial-gradient(circle at 50% 35%, #2a1608 0%, #150903 60%, #070301 100%)',
-        accent: 0xf59e0b,
-        emissive: 0xb45309,
-        lightColor: 0xfbbf24,
-        fogColor: 0x150903
+        emissive: 0x1e40af,
+        light: 0x60a5fa,
+        particle: 0x93c5fd
     },
     sakura: {
-        bg: 'radial-gradient(circle at 50% 35%, #260e1d 0%, #13060e 60%, #060105 100%)',
         accent: 0xf472b6,
         emissive: 0xbe185d,
-        lightColor: 0xf472b6,
-        fogColor: 0x13060e
+        light: 0xf472b6,
+        particle: 0xfbcfe8
+    },
+    golden: {
+        accent: 0xf59e0b,
+        emissive: 0xb45309,
+        light: 0xfbbf24,
+        particle: 0xfde047
     },
     emerald: {
-        bg: 'radial-gradient(circle at 50% 35%, #082417 0%, #03120b 60%, #010604 100%)',
         accent: 0x34d399,
         emissive: 0x047857,
-        lightColor: 0x34d399,
-        fogColor: 0x03120b
+        light: 0x34d399,
+        particle: 0xa7f3d0
     }
 };
 
-function applyTheme(themeKey) {
-    const t = themes[themeKey] || themes.twilight;
-    document.documentElement.setAttribute('data-theme', themeKey);
-    document.body.style.background = t.bg;
+function setStyle(styleKey) {
+    const s = styles[styleKey] || styles.twilight;
+    document.documentElement.setAttribute('data-style', styleKey);
 
-    accentGlow.color.setHex(t.lightColor);
-    particleMat.color.setHex(t.lightColor);
+    pointLight.color.setHex(s.light);
+    particleMat.color.setHex(s.particle);
 
     flowers.forEach(f => {
         f.petalMeshes.forEach(p => {
-            p.material.color.setHex(t.accent);
-            p.material.emissive.setHex(t.emissive);
+            p.material.color.setHex(s.accent);
+            p.material.emissive.setHex(s.emissive);
         });
     });
 
     butterflies.forEach(b => {
-        b.leftPivot.children[0].material.color.setHex(t.accent);
-        b.leftPivot.children[0].material.emissive.setHex(t.accent);
-        b.rightPivot.children[0].material.color.setHex(t.accent);
-        b.rightPivot.children[0].material.emissive.setHex(t.accent);
+        b.leftPivot.children[0].material.color.setHex(s.accent);
+        b.leftPivot.children[0].material.emissive.setHex(s.accent);
+        b.rightPivot.children[0].material.color.setHex(s.accent);
+        b.rightPivot.children[0].material.emissive.setHex(s.accent);
     });
 }
 
-document.querySelectorAll('.themeDot').forEach(dot => {
-    dot.addEventListener('click', () => {
-        document.querySelectorAll('.themeDot').forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
-        applyTheme(dot.dataset.theme);
+document.querySelectorAll('.stylePill').forEach(pill => {
+    pill.addEventListener('click', () => {
+        document.querySelectorAll('.stylePill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        setStyle(pill.dataset.style);
         initAudio();
-        playFlutterChime(783.99);
+        playZenChime(659.25);
     });
 });
 
-/* --- INTERACTIVE ACTIONS & SUMMON --- */
-const summonBtn = document.getElementById('summonBtn');
-if (summonBtn) {
-    summonBtn.addEventListener('click', () => {
+/* --- INTERACTIVE ACTIONS --- */
+const releaseBtn = document.getElementById('releaseBtn');
+if (releaseBtn) {
+    releaseBtn.addEventListener('click', () => {
         initAudio();
-        playFlutterChime(880);
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'twilight';
-        const color = themes[currentTheme].accent;
-        const b = createButterfly(color, 0.85);
+        playZenChime(880);
+        const curStyle = document.documentElement.getAttribute('data-style') || 'twilight';
+        const color = styles[curStyle].accent;
+        const b = createMorphoButterfly(color, 0.85);
         b.mesh.position.set(0, 1.8, 0);
-        showToast('✨ New butterfly released into the sanctuary!');
+        showToast('✨ A new glowing butterfly took flight in the sanctuary!');
     });
 }
 
-// Raycasting / Click anywhere to summon butterflies to cursor
+const breezeBtn = document.getElementById('breezeBtn');
+if (breezeBtn) {
+    breezeBtn.addEventListener('click', () => {
+        initAudio();
+        playZenChime(523.25);
+        butterflies.forEach(b => {
+            b.target.set((Math.random() - 0.5) * 9, 3.5 + Math.random() * 3, (Math.random() - 0.5) * 9);
+        });
+        showToast('🍃 A gentle breeze stirred the garden canopy!');
+    });
+}
+
+// Raycasting / Pointer Attraction & Resting
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
 window.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button') || e.target.closest('.themePicker') || e.target.closest('.dedicationCard')) return;
+    if (e.target.closest('button') || e.target.closest('.navControls') || e.target.closest('.dedicationLetter')) return;
     initAudio();
 
     mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
     mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
 
-    const planeZ = new THREE.Plane(new THREE.Vector3(0, 1, 0), -2);
-    const targetPoint = new THREE.Vector3();
-    raycaster.ray.intersectPlane(planeZ, targetPoint);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.8);
+    const hitPoint = new THREE.Vector3();
+    raycaster.ray.intersectPlane(plane, hitPoint);
 
-    if (targetPoint) {
-        butterflies.forEach(b => {
-            b.target.copy(targetPoint);
-            b.target.y += (Math.random() - 0.5) * 1.5;
+    if (hitPoint) {
+        butterflies.forEach((b, idx) => {
+            b.target.copy(hitPoint);
+            b.target.x += (Math.random() - 0.5) * 1.8;
+            b.target.y += (Math.random() - 0.5) * 1.2;
+            b.target.z += (Math.random() - 0.5) * 1.8;
         });
-        playFlutterChime(659.25);
+        playZenChime(440 + Math.random() * 300);
     }
 });
 
 /* --- DEDICATION MODAL & SHARING --- */
-const dedicateBtn = document.getElementById('dedicateBtn');
-const modalOverlay = document.getElementById('modalOverlay');
-const closeModalBtn = document.getElementById('closeModalBtn');
-const giftRecipient = document.getElementById('giftRecipient');
-const giftMessage = document.getElementById('giftMessage');
-const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
-const applyPreviewBtn = document.getElementById('applyPreviewBtn');
-const toast = document.getElementById('toast');
+const giftBtn = document.getElementById('giftBtn');
+const modalBackdrop = document.getElementById('modalBackdrop');
+const closeLetterBtn = document.getElementById('closeLetterBtn');
+const giftTo = document.getElementById('giftTo');
+const giftMsg = document.getElementById('giftMsg');
+const copyLinkBtn = document.getElementById('copyLinkBtn');
+const previewBtn = document.getElementById('previewBtn');
+const toastPill = document.getElementById('toastPill');
 
 function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2600);
+    if (!toastPill) return;
+    toastPill.textContent = msg;
+    toastPill.classList.add('show');
+    setTimeout(() => toastPill.classList.remove('show'), 2600);
 }
 
-if (dedicateBtn) dedicateBtn.addEventListener('click', () => modalOverlay.classList.add('active'));
-if (closeModalBtn) closeModalBtn.addEventListener('click', () => modalOverlay.classList.remove('active'));
+if (giftBtn) giftBtn.addEventListener('click', () => modalBackdrop.classList.add('active'));
+if (closeLetterBtn) closeLetterBtn.addEventListener('click', () => modalBackdrop.classList.remove('active'));
 
-// Read URL params
-const urlParams = new URLSearchParams(window.location.search);
-const toParam = urlParams.get('to') || urlParams.get('for');
-const msgParam = urlParams.get('msg') || urlParams.get('note');
-const themeParam = urlParams.get('theme');
+// Read URL parameters
+const urlParams = new THREE.Vector2();
+const searchParams = new URLSearchParams(window.location.search);
+const toParam = searchParams.get('to') || searchParams.get('for');
+const msgParam = searchParams.get('msg') || searchParams.get('note');
+const styleParam = searchParams.get('style');
 
-if (themeParam && themes[themeParam]) {
-    applyTheme(themeParam);
-    document.querySelectorAll('.themeDot').forEach(d => {
-        d.classList.toggle('active', d.dataset.theme === themeParam);
+if (styleParam && styles[styleParam]) {
+    setStyle(styleParam);
+    document.querySelectorAll('.stylePill').forEach(p => {
+        p.classList.toggle('active', p.dataset.style === styleParam);
     });
 }
 
 if (toParam) {
-    giftRecipient.value = toParam;
+    giftTo.value = toParam;
     document.querySelector('.brandTitle').textContent = `Sanctuary for ${toParam}`;
-    if (msgParam) giftMessage.value = msgParam;
+    if (msgParam) giftMsg.value = msgParam;
 }
 
-if (copyShareLinkBtn) {
-    copyShareLinkBtn.addEventListener('click', () => {
-        const to = encodeURIComponent(giftRecipient.value.trim());
-        const msg = encodeURIComponent(giftMessage.value.trim());
-        const theme = document.documentElement.getAttribute('data-theme') || 'twilight';
+if (copyLinkBtn) {
+    copyLinkBtn.addEventListener('click', () => {
+        const to = encodeURIComponent(giftTo.value.trim());
+        const msg = encodeURIComponent(giftMsg.value.trim());
+        const curStyle = document.documentElement.getAttribute('data-style') || 'twilight';
 
         const baseUrl = window.location.origin + window.location.pathname;
-        let shareUrl = `${baseUrl}?theme=${theme}`;
+        let shareUrl = `${baseUrl}?style=${curStyle}`;
         if (to) shareUrl += `&to=${to}`;
         if (msg) shareUrl += `&msg=${msg}`;
 
@@ -1003,44 +1043,42 @@ if (copyShareLinkBtn) {
     });
 }
 
-if (applyPreviewBtn) {
-    applyPreviewBtn.addEventListener('click', () => {
-        const to = giftRecipient.value.trim();
+if (previewBtn) {
+    previewBtn.addEventListener('click', () => {
+        const to = giftTo.value.trim();
         if (to) document.querySelector('.brandTitle').textContent = `Sanctuary for ${to}`;
-        modalOverlay.classList.remove('active');
-        showToast('✨ Garden dedicated successfully!');
+        modalBackdrop.classList.remove('active');
+        showToast('✨ Sanctuary personalized!');
     });
 }
 
-/* --- SOUND BUTTON TOGGLE --- */
-const soundBtn = document.getElementById('soundBtn');
-const soundIcon = document.getElementById('soundIcon');
-if (soundBtn) {
-    soundBtn.addEventListener('click', () => {
+/* --- AUDIO TOGGLE --- */
+const audioBtn = document.getElementById('audioBtn');
+if (audioBtn) {
+    audioBtn.addEventListener('click', () => {
         initAudio();
-        soundEnabled = !soundEnabled;
-        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-        if (!soundEnabled && ambientGain) {
+        soundOn = !soundOn;
+        document.getElementById('audioIcon').textContent = soundOn ? '🔊' : '🔇';
+        if (!soundOn && ambientGain) {
             ambientGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        } else if (soundEnabled && audioCtx) {
-            startAmbientSound();
+        } else if (soundOn && audioCtx) {
+            startBotanicalAmbience();
         }
     });
 }
 
-/* --- MAIN ANIMATION LOOP (SILKY 60-120 FPS) --- */
+/* --- MAIN ANIMATION & AERODYNAMICS LOOP --- */
 const clock = new THREE.Clock();
 
 function animate() {
     requestAnimationFrame(animate);
 
-    const delta = clock.getDelta();
     const time = clock.getElapsedTime();
 
-    // Gentle flower sway & breathe
+    // Natural botanical breathing & sway
     flowers.forEach((f, idx) => {
-        f.group.rotation.z = Math.sin(time * 0.8 + idx) * 0.035;
-        f.group.rotation.x = Math.cos(time * 0.6 + idx) * 0.025;
+        f.group.rotation.z = Math.sin(time * 0.7 + idx) * 0.03;
+        f.group.rotation.x = Math.cos(time * 0.5 + idx) * 0.02;
     });
 
     // Particle flow
@@ -1057,28 +1095,24 @@ function animate() {
     }
     particleGeo.attributes.position.needsUpdate = true;
 
-    // Butterflies Flocking & Wing Flap
+    // Flocking Butterflies
     butterflies.forEach((b, idx) => {
-        // Flap physics
         const flap = Math.sin(time * b.flapSpeed + b.flapPhase) * 0.9;
         b.leftPivot.rotation.z = flap;
         b.rightPivot.rotation.z = -flap;
 
-        // Steering towards target / flower orbit
-        b.wanderAngle += (Math.random() - 0.5) * 0.15;
-        const orbitRadius = 2.4 + Math.sin(time * 0.5 + idx) * 1.5;
-        const orbitX = Math.cos(time * 0.4 + idx * 1.2) * orbitRadius;
-        const orbitZ = Math.sin(time * 0.4 + idx * 1.2) * orbitRadius;
+        const orbitRadius = 2.2 + Math.sin(time * 0.4 + idx) * 1.4;
+        const orbitX = Math.cos(time * 0.35 + idx * 1.1) * orbitRadius;
+        const orbitZ = Math.sin(time * 0.35 + idx * 1.1) * orbitRadius;
 
         const targetPos = new THREE.Vector3(
             b.target.x + orbitX,
-            b.target.y + Math.sin(time * 1.5 + idx) * 0.6,
+            b.target.y + Math.sin(time * 1.4 + idx) * 0.5,
             b.target.z + orbitZ
         );
 
         b.mesh.position.lerp(targetPos, b.flightSpeed);
 
-        // Smooth flight bank rotation
         const forward = targetPos.clone().sub(b.mesh.position).normalize();
         if (forward.lengthSq() > 0.001) {
             const targetQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), forward);
@@ -1092,7 +1126,7 @@ function animate() {
 
 animate();
 
-/* --- WINDOW RESIZE --- */
+/* --- RESIZE --- */
 window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
