@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Butterfly Sanctuary · An Enchanted 3D Garden</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦋</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Fira+Code:wght@300;400;500&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Three.js + OrbitControls -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<style>
+/* ==========================================================================
+   THEMES & DESIGN SYSTEM
+   ========================================================================== */
+:root {
+    --bg-gradient: radial-gradient(circle at 50% 35%, #10192e 0%, #060912 60%, #020306 100%);
+    --accent: #60a5fa;
+    --accent-glow: rgba(96, 165, 250, 0.45);
+    --gold: #fbbf24;
+    --card-bg: rgba(10, 15, 30, 0.72);
+    --border-glow: rgba(96, 165, 250, 0.28);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+[data-theme="golden"] {
+    --bg-gradient: radial-gradient(circle at 50% 35%, #2a1608 0%, #150903 60%, #070301 100%);
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.45);
+    --gold: #fde047;
+    --card-bg: rgba(30, 14, 5, 0.75);
+    --border-glow: rgba(245, 158, 11, 0.32);
+    --text-primary: #fffbeb;
+    --text-muted: #d97706;
+}
+
+[data-theme="sakura"] {
+    --bg-gradient: radial-gradient(circle at 50% 35%, #260e1d 0%, #13060e 60%, #060105 100%);
+    --accent: #f472b6;
+    --accent-glow: rgba(244, 114, 182, 0.45);
+    --gold: #fbcfe8;
+    --card-bg: rgba(32, 10, 24, 0.75);
+    --border-glow: rgba(244, 114, 182, 0.32);
+    --text-primary: #fdf2f8;
+    --text-muted: #f472b6;
+}
+
+[data-theme="emerald"] {
+    --bg-gradient: radial-gradient(circle at 50% 35%, #082417 0%, #03120b 60%, #010604 100%);
+    --accent: #34d399;
+    --accent-glow: rgba(52, 211, 153, 0.45);
+    --gold: #a7f3d0;
+    --card-bg: rgba(5, 26, 16, 0.75);
+    --border-glow: rgba(52, 211, 153, 0.32);
+    --text-primary: #ecfdf5;
+    --text-muted: #6ee7b7;
+}
+
+/* ==========================================================================
+   RESET & LAYOUT
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    font-family: 'Montserrat', sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    transition: background 1s ease;
+}
+
+#canvas3d {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    cursor: grab;
+}
+
+#canvas3d:active {
+    cursor: grabbing;
+}
+
+/* ==========================================================================
+   TOP HEADER & STATUS HUD
+   ========================================================================== */
+.topHud {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.brandLogo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    padding: 8px 18px;
+    border-radius: 100px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    pointer-events: auto;
+}
+
+.brandLogo span.icon {
+    font-size: 19px;
+    animation: gentleFlutter 2.4s infinite ease-in-out;
+}
+
+@keyframes gentleFlutter {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(6deg); }
+}
+
+.brandTitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+}
+
+.hudRight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.hudBtn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    color: var(--text-primary);
+    padding: 8px 15px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hudBtn:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: translateY(-1px);
+}
+
+.themePicker {
+    display: flex;
+    gap: 6px;
+    background: var(--card-bg);
+    padding: 6px 9px;
+    border-radius: 100px;
+    border: 1px solid var(--border-glow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.themeDot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+}
+
+.themeDot:hover { transform: scale(1.22); }
+.themeDot.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 10px currentColor;
+    transform: scale(1.1);
+}
+
+.dot-twilight { background: #60a5fa; color: #60a5fa; }
+.dot-golden { background: #f59e0b; color: #f59e0b; }
+.dot-sakura { background: #f472b6; color: #f472b6; }
+.dot-emerald { background: #34d399; color: #34d399; }
+
+/* ==========================================================================
+   BOTTOM CONTROLS BAR
+   ========================================================================== */
+.bottomHud {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 20;
+    pointer-events: auto;
+    width: max-content;
+    max-width: 92vw;
+}
+
+.primaryPillBtn {
+    background: linear-gradient(135deg, var(--card-bg), rgba(255,255,255,0.06));
+    border: 1px solid var(--accent);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 0 25px var(--accent-glow);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.primaryPillBtn:hover {
+    background: var(--accent);
+    color: #060912;
+    box-shadow: 0 0 40px var(--accent);
+    transform: translateY(-2px);
+}
+
+.primaryPillBtn:active { transform: translateY(1px); }
+
+/* ==========================================================================
+   DEDICATION & GIFT MODAL
+   ========================================================================== */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 60;
+    padding: 20px;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.modalOverlay.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dedicationCard {
+    width: min(500px, 94vw);
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
+    border-radius: 24px;
+    padding: 34px 28px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 0 45px var(--accent-glow), 0 20px 40px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    animation: scaleUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleUp {
+    0% { transform: scale(0.92) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.closeModalBtn {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.closeModalBtn:hover { color: #ffffff; }
+
+.modalTag {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.modalTitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.modalSubtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.customInputGroup {
+    width: 100%;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.customLabel {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.customInput, .customTextarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.customInput:focus, .customTextarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.customTextarea {
+    resize: none;
+    height: 78px;
+}
+
+.modalActionRow {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.modalBtn {
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+}
+
+.btnPrimary {
+    background: var(--accent);
+    color: #060912;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px var(--accent);
+}
+
+.btnSecondary {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border-glow);
+    color: #ffffff;
+}
+
+.btnSecondary:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toastNotification {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: var(--card-bg);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 25px var(--accent-glow);
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100;
+}
+
+.toastNotification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.guideHint {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    opacity: 0.8;
+    z-index: 15;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .topHud { top: 12px; left: 12px; right: 12px; }
+    .brandTitle { display: none; }
+    .bottomHud { bottom: 18px; }
+    .guideHint { bottom: 74px; font-size: 10.5px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WebGL 3D Canvas -->
+<canvas id="canvas3d"></canvas>
+
+<!-- Top HUD -->
+<header class="topHud">
+    <div class="brandLogo">
+        <span class="icon">🦋</span>
+        <span class="brandTitle">Butterfly Sanctuary</span>
+    </div>
+
+    <div class="hudRight">
+        <button class="hudBtn" id="soundBtn" title="Toggle Nature Ambient Sound">
+            <span id="soundIcon">🔊</span> Sound
+        </button>
+        <div class="themePicker" title="Switch Garden Atmosphere">
+            <div class="themeDot dot-twilight active" data-theme="twilight" title="Twilight Magic"></div>
+            <div class="themeDot dot-golden" data-theme="golden" title="Golden Sunset"></div>
+            <div class="themeDot dot-sakura" data-theme="sakura" title="Sakura Blossom"></div>
+            <div class="themeDot dot-emerald" data-theme="emerald" title="Emerald Rainforest"></div>
+        </div>
+    </div>
+</header>
+
+<div class="guideHint">
+    ✨ Drag to rotate 3D view · Click flowers or air to summon butterflies
+</div>
+
+<!-- Bottom Controls -->
+<footer class="bottomHud">
+    <button class="primaryPillBtn" id="summonBtn">
+        ✨ Release Butterfly
+    </button>
+    <button class="primaryPillBtn" id="dedicateBtn">
+        💌 Send as Gift
+    </button>
+</footer>
+
+<!-- Dedication Gift Modal -->
+<div class="modalOverlay" id="modalOverlay">
+    <div class="dedicationCard">
+        <button class="closeModalBtn" id="closeModalBtn">&times;</button>
+        <div class="modalTag">ETERNAL 3D SANCTUARY</div>
+        <h2 class="modalTitle">Dedicate This Garden</h2>
+        <p class="modalSubtitle">Create a personalized magical sanctuary to send to someone special.</p>
+
+        <div class="customInputGroup">
+            <label class="customLabel" for="giftRecipient">RECIPIENT NAME:</label>
+            <input type="text" id="giftRecipient" class="customInput" placeholder="e.g. Elena, My Love, Best Friend..." maxlength="35">
+        </div>
+
+        <div class="customInputGroup">
+            <label class="customLabel" for="giftMessage">DEDICATION MESSAGE (OPTIONAL):</label>
+            <textarea id="giftMessage" class="customTextarea" placeholder="A sanctuary of butterflies and flowers that will never wilt..." maxlength="140"></textarea>
+        </div>
+
+        <div class="modalActionRow">
+            <button class="modalBtn btnPrimary" id="copyShareLinkBtn">🔗 Copy Shareable Link</button>
+            <button class="modalBtn btnSecondary" id="applyPreviewBtn">Apply & Preview</button>
+        </div>
+    </div>
+</div>
+
+<div class="toastNotification" id="toast">✓ Personalized link copied to clipboard!</div>
+
+<!-- ==========================================================================
+   3D BOTANICAL & BUTTERFLY SIMULATION ENGINE
+   ========================================================================== -->
+<script>
+/* --- WEB AUDIO AMBIENT SYNTHESIS --- */
+let audioCtx = null;
+let soundEnabled = true;
+let ambientGain = null;
+
+function initAudio() {
+    if (!audioCtx) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioClass) audioCtx = new AudioClass();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    if (soundEnabled && !ambientGain) {
+        startAmbientSound();
+    }
+}
+
+function startAmbientSound() {
+    if (!audioCtx || !soundEnabled) return;
+    try {
+        ambientGain = audioCtx.createGain();
+        ambientGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        ambientGain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 3);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(146.83, audioCtx.currentTime); // D3
+
+        osc.connect(filter);
+        filter.connect(ambientGain);
+        ambientGain.connect(audioCtx.destination);
+        osc.start();
+    } catch(e) {}
+}
+
+function playFlutterChime(freq = 523.25) {
+    if (!audioCtx || !soundEnabled) return;
+    try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq + (Math.random() * 80 - 40), audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.25);
+        setTimeout(() => { osc.disconnect(); gain.disconnect(); }, 1400);
+    } catch(e) {}
+}
+
+/* --- THREE.JS SCENE SETUP --- */
+const canvas = document.getElementById('canvas3d');
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 5.5, 14);
+
+const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.maxPolarAngle = Math.PI / 2 - 0.05; // Stay above ground
+controls.minDistance = 4;
+controls.maxDistance = 24;
+controls.target.set(0, 2.5, 0);
+
+/* --- LIGHTING --- */
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+scene.add(ambientLight);
+
+const mainSun = new THREE.DirectionalLight(0xfff5ea, 1.6);
+mainSun.position.set(8, 16, 10);
+mainSun.castShadow = true;
+mainSun.shadow.mapSize.width = 1024;
+mainSun.shadow.mapSize.height = 1024;
+scene.add(mainSun);
+
+const accentGlow = new THREE.PointLight(0x60a5fa, 2.2, 25);
+accentGlow.position.set(0, 3.5, 0);
+scene.add(accentGlow);
+
+/* --- PROCEDURAL LOTUS & FLOWER GARDEN --- */
+const flowerGroup = new THREE.Group();
+scene.add(flowerGroup);
+
+// Water Reflection Base Mirror
+const waterGeo = new THREE.CircleGeometry(7.5, 64);
+const waterMat = new THREE.MeshStandardMaterial({
+    color: 0x050a14,
+    roughness: 0.1,
+    metalness: 0.85,
+    transparent: true,
+    opacity: 0.88
+});
+const waterMirror = new THREE.Mesh(waterGeo, waterMat);
+waterMirror.rotation.x = -Math.PI / 2;
+waterMirror.position.y = -0.05;
+scene.add(waterMirror);
+
+// Procedural Lotus Flower Generator
+function createPetalMesh(length = 2.4, width = 1.1, color = 0x60a5fa, emissive = 0x1d4ed8) {
+    const shape = new THREE.Shape();
+    shape.moveTo(0, 0);
+    shape.quadraticCurveTo(width * 0.85, length * 0.45, 0, length);
+    shape.quadraticCurveTo(-width * 0.85, length * 0.45, 0, 0);
+
+    const extrudeSettings = { depth: 0.04, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.03, bevelThickness: 0.02 };
+    const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+
+    const material = new THREE.MeshStandardMaterial({
+        color: color,
+        emissive: emissive,
+        emissiveIntensity: 0.35,
+        roughness: 0.3,
+        metalness: 0.15,
+        side: THREE.DoubleSide
+    });
+
+    return new THREE.Mesh(geometry, material);
+}
+
+const flowers = [];
+
+function buildLotus(x = 0, y = 0.5, z = 0, scale = 1, themeColor = 0x60a5fa, emissiveColor = 0x1d4ed8) {
+    const group = new THREE.Group();
+    group.position.set(x, y, z);
+    group.scale.set(scale, scale, scale);
+
+    // Stem
+    const stemCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -y, 0),
+        new THREE.Vector3(0.15, y * 0.5, 0.05),
+        new THREE.Vector3(0, y + 0.4, 0)
+    ]);
+    const stemGeo = new THREE.TubeGeometry(stemCurve, 20, 0.08, 8, false);
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 });
+    const stem = new THREE.Mesh(stemGeo, stemMat);
+    group.add(stem);
+
+    // Receptacle / Golden Center
+    const centerGeo = new THREE.CylinderGeometry(0.5, 0.3, 0.4, 16);
+    const centerMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.6, roughness: 0.3 });
+    const center = new THREE.Mesh(centerGeo, centerMat);
+    center.position.y = y + 0.5;
+    group.add(center);
+
+    // Layered Petals
+    const layers = [
+        { count: 6, length: 1.6, width: 0.7, angle: Math.PI / 4, yOff: 0.45 },
+        { count: 8, length: 2.2, width: 0.9, angle: Math.PI / 3, yOff: 0.4 },
+        { count: 10, length: 2.8, width: 1.1, angle: Math.PI / 2.3, yOff: 0.35 }
+    ];
+
+    const petalMeshes = [];
+
+    layers.forEach((layer, lIdx) => {
+        for (let i = 0; i < layer.count; i++) {
+            const rot = (i / layer.count) * Math.PI * 2 + (lIdx * 0.3);
+            const petal = createPetalMesh(layer.length, layer.width, themeColor, emissiveColor);
+            petal.position.set(0, y + layer.yOff, 0);
+            petal.rotation.y = rot;
+            petal.rotation.x = layer.angle;
+            group.add(petal);
+            petalMeshes.push(petal);
+        }
+    });
+
+    flowerGroup.add(group);
+    flowers.push({ group, petalMeshes, baseY: y });
+    return group;
+}
+
+// Build Main Center Flower + Surrounding Lotus Buds
+buildLotus(0, 1.2, 0, 1.2, 0x60a5fa, 0x1e40af);
+buildLotus(-3.2, 0.4, -1.8, 0.8, 0x93c5fd, 0x1d4ed8);
+buildLotus(3.4, 0.6, -1.2, 0.9, 0x60a5fa, 0x1e3a8a);
+buildLotus(1.5, 0.3, 3.2, 0.75, 0xbfdbfe, 0x2563eb);
+
+/* --- FLOATING ENCHANTED PARTICLES --- */
+const particleCount = 750;
+const particleGeo = new THREE.BufferGeometry();
+const particlePos = new Float32Array(particleCount * 3);
+const particleVel = [];
+
+for (let i = 0; i < particleCount; i++) {
+    particlePos[i * 3] = (Math.random() - 0.5) * 16;
+    particlePos[i * 3 + 1] = Math.random() * 8;
+    particlePos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+    particleVel.push({
+        y: 0.005 + Math.random() * 0.01,
+        angle: Math.random() * Math.PI * 2,
+        speed: 0.008 + Math.random() * 0.012
+    });
+}
+particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+
+const particleMat = new THREE.PointsMaterial({
+    color: 0x93c5fd,
+    size: 0.09,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending
+});
+const particleSystem = new THREE.Points(particleGeo, particleMat);
+scene.add(particleSystem);
+
+/* --- PROCEDURAL 3D BUTTERFLIES WITH DUAL WING FLAPPING --- */
+const butterflies = [];
+
+function createButterfly(colorHex = 0x60a5fa, scale = 0.75) {
+    const butterflyRoot = new THREE.Group();
+
+    // Body
+    const bodyGeo = new THREE.CylinderGeometry(0.04, 0.02, 0.6, 8);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+    const body = new THREE.Mesh(bodyGeo, bodyMat);
+    body.rotation.x = Math.PI / 2;
+    butterflyRoot.add(body);
+
+    // Antennae
+    const antMat = new THREE.LineBasicMaterial({ color: 0x94a3b8 });
+    const leftAntPoints = [new THREE.Vector3(0, 0.03, 0.28), new THREE.Vector3(-0.15, 0.18, 0.45)];
+    const rightAntPoints = [new THREE.Vector3(0, 0.03, 0.28), new THREE.Vector3(0.15, 0.18, 0.45)];
+    const leftAnt = new THREE.Line(new THREE.BufferGeometry().setFromPoints(leftAntPoints), antMat);
+    const rightAnt = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rightAntPoints), antMat);
+    butterflyRoot.add(leftAnt);
+    butterflyRoot.add(rightAnt);
+
+    // Wing Shape (Iridescent Morpho Geometry)
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(0, 0);
+    wingShape.quadraticCurveTo(0.7, 0.6, 1.2, 0.2);
+    wingShape.quadraticCurveTo(1.4, -0.4, 0.6, -0.8);
+    wingShape.quadraticCurveTo(0.2, -0.6, 0, 0);
+
+    const wingGeo = new THREE.ShapeGeometry(wingShape);
+
+    const wingMat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.45,
+        roughness: 0.25,
+        metalness: 0.4,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.92
+    });
+
+    // Left Wing Pivot
+    const leftPivot = new THREE.Group();
+    const leftWing = new THREE.Mesh(wingGeo, wingMat);
+    leftWing.position.x = 0;
+    leftPivot.add(leftWing);
+    leftPivot.position.set(-0.02, 0.02, 0);
+    butterflyRoot.add(leftPivot);
+
+    // Right Wing Pivot
+    const rightPivot = new THREE.Group();
+    const rightWing = new THREE.Mesh(wingGeo, wingMat);
+    rightWing.scale.x = -1;
+    rightPivot.add(rightWing);
+    rightPivot.position.set(0.02, 0.02, 0);
+    butterflyRoot.add(rightPivot);
+
+    butterflyRoot.scale.set(scale, scale, scale);
+    scene.add(butterflyRoot);
+
+    // Physics / Flight characteristics
+    const bData = {
+        mesh: butterflyRoot,
+        leftPivot,
+        rightPivot,
+        pos: new THREE.Vector3((Math.random() - 0.5) * 8, 2.5 + Math.random() * 3.5, (Math.random() - 0.5) * 8),
+        target: new THREE.Vector3(0, 3, 0),
+        flapSpeed: 14 + Math.random() * 6,
+        flapPhase: Math.random() * Math.PI,
+        flightSpeed: 0.035 + Math.random() * 0.025,
+        wanderAngle: Math.random() * Math.PI * 2
+    };
+
+    butterflies.push(bData);
+    return bData;
+}
+
+// Spawn initial enchanted flock
+for (let i = 0; i < 7; i++) {
+    createButterfly(0x60a5fa, 0.65 + Math.random() * 0.25);
+}
+
+/* --- THEME PALETTES & AMBIENCE SWITCHER --- */
+const themes = {
+    twilight: {
+        bg: 'radial-gradient(circle at 50% 35%, #10192e 0%, #060912 60%, #020306 100%)',
+        accent: 0x60a5fa,
+        emissive: 0x1d4ed8,
+        lightColor: 0x60a5fa,
+        fogColor: 0x060912
+    },
+    golden: {
+        bg: 'radial-gradient(circle at 50% 35%, #2a1608 0%, #150903 60%, #070301 100%)',
+        accent: 0xf59e0b,
+        emissive: 0xb45309,
+        lightColor: 0xfbbf24,
+        fogColor: 0x150903
+    },
+    sakura: {
+        bg: 'radial-gradient(circle at 50% 35%, #260e1d 0%, #13060e 60%, #060105 100%)',
+        accent: 0xf472b6,
+        emissive: 0xbe185d,
+        lightColor: 0xf472b6,
+        fogColor: 0x13060e
+    },
+    emerald: {
+        bg: 'radial-gradient(circle at 50% 35%, #082417 0%, #03120b 60%, #010604 100%)',
+        accent: 0x34d399,
+        emissive: 0x047857,
+        lightColor: 0x34d399,
+        fogColor: 0x03120b
+    }
+};
+
+function applyTheme(themeKey) {
+    const t = themes[themeKey] || themes.twilight;
+    document.documentElement.setAttribute('data-theme', themeKey);
+    document.body.style.background = t.bg;
+
+    accentGlow.color.setHex(t.lightColor);
+    particleMat.color.setHex(t.lightColor);
+
+    flowers.forEach(f => {
+        f.petalMeshes.forEach(p => {
+            p.material.color.setHex(t.accent);
+            p.material.emissive.setHex(t.emissive);
+        });
+    });
+
+    butterflies.forEach(b => {
+        b.leftPivot.children[0].material.color.setHex(t.accent);
+        b.leftPivot.children[0].material.emissive.setHex(t.accent);
+        b.rightPivot.children[0].material.color.setHex(t.accent);
+        b.rightPivot.children[0].material.emissive.setHex(t.accent);
+    });
+}
+
+document.querySelectorAll('.themeDot').forEach(dot => {
+    dot.addEventListener('click', () => {
+        document.querySelectorAll('.themeDot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        applyTheme(dot.dataset.theme);
+        initAudio();
+        playFlutterChime(783.99);
+    });
+});
+
+/* --- INTERACTIVE ACTIONS & SUMMON --- */
+const summonBtn = document.getElementById('summonBtn');
+if (summonBtn) {
+    summonBtn.addEventListener('click', () => {
+        initAudio();
+        playFlutterChime(880);
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'twilight';
+        const color = themes[currentTheme].accent;
+        const b = createButterfly(color, 0.85);
+        b.mesh.position.set(0, 1.8, 0);
+        showToast('✨ New butterfly released into the sanctuary!');
+    });
+}
+
+// Raycasting / Click anywhere to summon butterflies to cursor
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || e.target.closest('.themePicker') || e.target.closest('.dedicationCard')) return;
+    initAudio();
+
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+
+    const planeZ = new THREE.Plane(new THREE.Vector3(0, 1, 0), -2);
+    const targetPoint = new THREE.Vector3();
+    raycaster.ray.intersectPlane(planeZ, targetPoint);
+
+    if (targetPoint) {
+        butterflies.forEach(b => {
+            b.target.copy(targetPoint);
+            b.target.y += (Math.random() - 0.5) * 1.5;
+        });
+        playFlutterChime(659.25);
+    }
+});
+
+/* --- DEDICATION MODAL & SHARING --- */
+const dedicateBtn = document.getElementById('dedicateBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const giftRecipient = document.getElementById('giftRecipient');
+const giftMessage = document.getElementById('giftMessage');
+const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+const applyPreviewBtn = document.getElementById('applyPreviewBtn');
+const toast = document.getElementById('toast');
+
+function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+if (dedicateBtn) dedicateBtn.addEventListener('click', () => modalOverlay.classList.add('active'));
+if (closeModalBtn) closeModalBtn.addEventListener('click', () => modalOverlay.classList.remove('active'));
+
+// Read URL params
+const urlParams = new URLSearchParams(window.location.search);
+const toParam = urlParams.get('to') || urlParams.get('for');
+const msgParam = urlParams.get('msg') || urlParams.get('note');
+const themeParam = urlParams.get('theme');
+
+if (themeParam && themes[themeParam]) {
+    applyTheme(themeParam);
+    document.querySelectorAll('.themeDot').forEach(d => {
+        d.classList.toggle('active', d.dataset.theme === themeParam);
+    });
+}
+
+if (toParam) {
+    giftRecipient.value = toParam;
+    document.querySelector('.brandTitle').textContent = `Sanctuary for ${toParam}`;
+    if (msgParam) giftMessage.value = msgParam;
+}
+
+if (copyShareLinkBtn) {
+    copyShareLinkBtn.addEventListener('click', () => {
+        const to = encodeURIComponent(giftRecipient.value.trim());
+        const msg = encodeURIComponent(giftMessage.value.trim());
+        const theme = document.documentElement.getAttribute('data-theme') || 'twilight';
+
+        const baseUrl = window.location.origin + window.location.pathname;
+        let shareUrl = `${baseUrl}?theme=${theme}`;
+        if (to) shareUrl += `&to=${to}`;
+        if (msg) shareUrl += `&msg=${msg}`;
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(shareUrl).then(() => showToast('✓ Gift link copied to clipboard!'));
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('✓ Gift link copied to clipboard!');
+        }
+    });
+}
+
+if (applyPreviewBtn) {
+    applyPreviewBtn.addEventListener('click', () => {
+        const to = giftRecipient.value.trim();
+        if (to) document.querySelector('.brandTitle').textContent = `Sanctuary for ${to}`;
+        modalOverlay.classList.remove('active');
+        showToast('✨ Garden dedicated successfully!');
+    });
+}
+
+/* --- SOUND BUTTON TOGGLE --- */
+const soundBtn = document.getElementById('soundBtn');
+const soundIcon = document.getElementById('soundIcon');
+if (soundBtn) {
+    soundBtn.addEventListener('click', () => {
+        initAudio();
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        if (!soundEnabled && ambientGain) {
+            ambientGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        } else if (soundEnabled && audioCtx) {
+            startAmbientSound();
+        }
+    });
+}
+
+/* --- MAIN ANIMATION LOOP (SILKY 60-120 FPS) --- */
+const clock = new THREE.Clock();
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    const delta = clock.getDelta();
+    const time = clock.getElapsedTime();
+
+    // Gentle flower sway & breathe
+    flowers.forEach((f, idx) => {
+        f.group.rotation.z = Math.sin(time * 0.8 + idx) * 0.035;
+        f.group.rotation.x = Math.cos(time * 0.6 + idx) * 0.025;
+    });
+
+    // Particle flow
+    const pos = particleGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+        pos[i * 3 + 1] += particleVel[i].y;
+        pos[i * 3] += Math.sin(time + particleVel[i].angle) * particleVel[i].speed;
+
+        if (pos[i * 3 + 1] > 8) {
+            pos[i * 3 + 1] = 0;
+            pos[i * 3] = (Math.random() - 0.5) * 16;
+            pos[i * 3 + 2] = (Math.random() - 0.5) * 16;
+        }
+    }
+    particleGeo.attributes.position.needsUpdate = true;
+
+    // Butterflies Flocking & Wing Flap
+    butterflies.forEach((b, idx) => {
+        // Flap physics
+        const flap = Math.sin(time * b.flapSpeed + b.flapPhase) * 0.9;
+        b.leftPivot.rotation.z = flap;
+        b.rightPivot.rotation.z = -flap;
+
+        // Steering towards target / flower orbit
+        b.wanderAngle += (Math.random() - 0.5) * 0.15;
+        const orbitRadius = 2.4 + Math.sin(time * 0.5 + idx) * 1.5;
+        const orbitX = Math.cos(time * 0.4 + idx * 1.2) * orbitRadius;
+        const orbitZ = Math.sin(time * 0.4 + idx * 1.2) * orbitRadius;
+
+        const targetPos = new THREE.Vector3(
+            b.target.x + orbitX,
+            b.target.y + Math.sin(time * 1.5 + idx) * 0.6,
+            b.target.z + orbitZ
+        );
+
+        b.mesh.position.lerp(targetPos, b.flightSpeed);
+
+        // Smooth flight bank rotation
+        const forward = targetPos.clone().sub(b.mesh.position).normalize();
+        if (forward.lengthSq() > 0.001) {
+            const targetQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), forward);
+            b.mesh.quaternion.slerp(targetQuat, 0.08);
+        }
+    });
+
+    controls.update();
+    renderer.render(scene, camera);
+}
+
+animate();
+
+/* --- WINDOW RESIZE --- */
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+});
+</script>
+
+</body>
+</html>
